@@ -15,9 +15,9 @@
         "LISTMONK_TEMPLATESTOOL": "True",
         "LISTMONK_TLS_PROFILE": "system",
         "LISTMONK_TXTOOL": "True",
-        "LISTMONK_URL": "https://listmonk.example.invalid",
-        "OPENAPI_PASSWORD": "adminpassword",
-        "OPENAPI_USERNAME": "admin"
+        "LISTMONK_URL": "${LISTMONK_URL}",
+        "OPENAPI_PASSWORD": "${OPENAPI_PASSWORD}",
+        "OPENAPI_USERNAME": "${OPENAPI_USERNAME}"
       }
     }
   }

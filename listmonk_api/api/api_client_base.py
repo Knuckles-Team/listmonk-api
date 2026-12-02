@@ -45,15 +45,29 @@ def build_authorization(token: str, username: str | None = None) -> str:
     return f"token {username}:{token}"
 
 
+def mask_token(token: str) -> str:
+    """Return a masked version of the token for logging/safe display.
+
+    Shows first and last 4 characters only.
+    """
+    if len(token) <= 8:
+        return "***"
+    return token[:4] + "..." + token[-4:]
+
+
 class BaseApiClient:
+    DEFAULT_TIMEOUT_SECONDS = 30
+
     def __init__(
         self,
         url: str,
         token: str,
         tls_profile: ResolvedTLSProfile | None = None,
         username: str | None = None,
+        timeout: float = DEFAULT_TIMEOUT_SECONDS,
     ):
         self.base_url = url
+        self._timeout = timeout
         self._session = requests.Session()
         self.tls_profile = tls_profile or resolve_tls_profile("listmonk")
         self.tls_profile.configure_requests_session(self._session)
@@ -64,29 +78,26 @@ class BaseApiClient:
             }
         )
 
-    def get(self, endpoint: str, **kwargs):
-        url = self.base_url.rstrip("/") + "/" + endpoint.lstrip("/")
-        response = self._session.get(url, **kwargs)
+    def _build_url(self, endpoint: str) -> str:
+        return self.base_url.rstrip("/") + "/" + endpoint.lstrip("/")
+
+    def _request_with_timeout(self, method: str, url: str, **kwargs):
+        kwargs.setdefault("timeout", self._timeout)
+        response = getattr(self._session, method)(url, **kwargs)
         response.raise_for_status()
         return response
+
+    def get(self, endpoint: str, **kwargs):
+        return self._request_with_timeout("get", self._build_url(endpoint), **kwargs)
 
     def post(self, endpoint: str, **kwargs):
-        url = self.base_url.rstrip("/") + "/" + endpoint.lstrip("/")
-        response = self._session.post(url, **kwargs)
-        response.raise_for_status()
-        return response
+        return self._request_with_timeout("post", self._build_url(endpoint), **kwargs)
 
     def put(self, endpoint: str, **kwargs):
-        url = self.base_url.rstrip("/") + "/" + endpoint.lstrip("/")
-        response = self._session.put(url, **kwargs)
-        response.raise_for_status()
-        return response
+        return self._request_with_timeout("put", self._build_url(endpoint), **kwargs)
 
     def delete(self, endpoint: str, **kwargs):
-        url = self.base_url.rstrip("/") + "/" + endpoint.lstrip("/")
-        response = self._session.delete(url, **kwargs)
-        response.raise_for_status()
-        return response
+        return self._request_with_timeout("delete", self._build_url(endpoint), **kwargs)
 
     def _paginate_results(self, request: PaginationRequest) -> list:
         """Fetch every page of a Listmonk list endpoint and flatten the results.
