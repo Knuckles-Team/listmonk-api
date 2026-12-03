@@ -30,7 +30,7 @@ def get_client():
         except (AuthError, UnauthorizedError) as e:
             raise RuntimeError(
                 "AUTHENTICATION ERROR: The configured credentials were rejected. "
-                f"Please check your LISTMONK_TOKEN and LISTMONK_URL environment variables. "
+                "Please verify the application environment variables and retry. "
                 f"Error details: {type(e).__name__}"
             ) from e
 
