@@ -9,14 +9,16 @@ generated ``SourceIngest`` client, not a local ingestion helper.
 
 from __future__ import annotations
 
+import hashlib
 import logging
+from pathlib import Path
 from typing import Any
 
 from scion_sdk.ingest import (
     ChangeSet,
+    ContractSource,
     Document,
     Entity,
-    IngestBinding,
     IngestError,
     KnowledgeIngest,
     Relationship,
@@ -25,7 +27,15 @@ from scion_sdk.ingest import (
 
 logger = logging.getLogger("listmonk_api.kg")
 
-_BINDING = IngestBinding(connector="listmonk-mcp", stream="listmonk")
+#: The local declaration the engine must have accepted: the connector's mappings.
+_DECLARATION = Path(__file__).parent / "ontology" / "mappings" / "source.yaml"
+
+#: The contract every binding of this connector runs under; its digest is the
+#: SHA-256 of the shipped mapping declaration, so a changed declaration is
+#: refused (``contract_not_accepted``) until the engine accepts the new one.
+CONTRACT = ContractSource(digest=hashlib.sha256(_DECLARATION.read_bytes()).hexdigest())
+
+_BINDING = CONTRACT.bind("listmonk-mcp", "listmonk")
 
 _ENTITY_RESERVED_KEYS = frozenset({"id", "node_type"})
 _RELATIONSHIP_RESERVED_KEYS = frozenset({"source", "target", "relationship"})
