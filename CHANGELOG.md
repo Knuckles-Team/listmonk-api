@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.3.10] - 2026-12-03
+
+### Changed
+- Land the token authorization scheme, credential shapes and username wiring rows with their bound tests.
+
 ## [2.3.9] - 2026-12-03
 
 ### Changed
