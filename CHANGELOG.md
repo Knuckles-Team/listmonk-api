@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.3.9] - 2026-12-03
+
+### Changed
+- Require scion-sdk 0.14.1. The server starts under the SDK's served-security profile and its owner-approval check.
+
 ## [2.3.8] - 2026-10-30
 
 ### Changed
