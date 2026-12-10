@@ -1,5 +1,7 @@
 # CONN-LISTMONK-API-CONNECTOR-CONTENT — The connector serves its packaged content
 
+Part: conn.business.listmonk-api — listmonk-api
+
 Owner: listmonk-api. Cross-repo IDs: `SCION-CONNECTOR-CONTROL-R071`, `SCION-CONNECTOR-CONTROL-R073`.
 
 ## Purpose and user stories

@@ -12,6 +12,7 @@ The shared connector SDK owns transport, TLS, and error types.
 The shared pipelines repository owns quality gates and delivery rendering.
 
 Component: Connector integration
+Part: conn.business.listmonk-api — listmonk-api
 Code: ../../listmonk_api/api/api_client_base.py ../../listmonk_api/auth.py ../../tests/test_token_auth.py
 
 ## Non-goals
