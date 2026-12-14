@@ -26,6 +26,14 @@ SOURCES = (
         server="listmonk-mcp",
         text_field="body",
         title_field="name",
+        edges=[
+            {
+                "relationship": "timelineOf",
+                "target_field": "incidentKeys",
+                "contract": "incident-timeline-link",
+                "role": "reference",
+            },
+        ],
     ),
 )
 

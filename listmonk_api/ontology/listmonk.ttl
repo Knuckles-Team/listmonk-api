@@ -39,6 +39,13 @@
     rdfs:domain :Campaign ;
     rdfs:range :SubscriptionList .
 
+:timelineOf a owl:ObjectProperty ;
+    rdfs:label "timeline of" ;
+    rdfs:comment "Links a Campaign to the shared incident key node of the incident or change it reports on." ;
+    rdfs:subPropertyOf core:timelineChannel ;
+    rdfs:domain :Campaign ;
+    rdfs:range core:LinkKey .
+
 :subscribedToList a owl:ObjectProperty ;
     rdfs:label "subscribed to list" ;
     rdfs:comment "Links a Subscriber to a SubscriptionList they belong to." ;

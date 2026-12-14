@@ -16,6 +16,35 @@ The specs of this repository were read; none owns this capability. This spec sta
 
 In scope: the rows of [requirements.md](requirements.md). Out of scope: the SDK modules and the engine, which own the shared capabilities.
 
+## Cross-connector use cases
+
+### CQ-1 — Which campaigns report on a given incident?
+
+Classes: `Campaign` here, `Incident` from `servicenow-api`, `Channel` from `mattermost-mcp`.
+
+- Join keys: the incident key `incident:<number>` of the `incident-timeline-link` contract, read from the campaign name, tags and list names.
+- OWL: the reference edge `timelineOf` points at the key node the incident anchor also points at; the engine derives `timelineChannel` over it, and every range is a declared core class.
+- SHACL: a key node carries one `contract` and one `key`; a campaign names each incident once.
+- UQL: match the incident record's key node and return the campaigns and chat channels that reference it, ordered by send time.
+
+### CQ-2 — Which subscription lists carry change notices for a change request?
+
+Classes: `SubscriptionList` and `Campaign` here, `ChangeRequest` from `servicenow-api`, `SecurityIncident` from `microsoft-agent`.
+
+- Join keys: the change key `change:<number>` and the incident key `incident:<number>` of the same contract.
+- OWL: `timelineOf` on the campaign and `hasLinkKey` on the change meet at one key node.
+- SHACL: a change number carries the `CHG` prefix and a campaign names at most one change per tag.
+- UQL: match the change key node and return the campaigns, their lists and the change record.
+
+### CQ-3 — Which incidents have no communication sent?
+
+Classes: `Campaign` here, `Incident` from `servicenow-api`, `PrivacyIncident` from `onetrust-api`.
+
+- Join keys: the incident key `incident:<number>`.
+- OWL: the absence of a `timelineOf` edge on a key node that an incident anchors is the answer.
+- SHACL: every incident with a usable number has one key node.
+- UQL: match incident key nodes with no campaign reference and return the incident and its opening time.
+
 ## User Scenarios & Testing
 
 ### User Story 1 - The connector serves its packaged content (Priority: P1)

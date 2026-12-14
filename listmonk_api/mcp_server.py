@@ -35,6 +35,7 @@ from scion_sdk.connector_hooks import RegistrationContext
 from scion_sdk.mcp.action_dispatch import resolve_action
 
 from listmonk_api.auth import get_client
+from listmonk_api.link_keys import with_link_keys
 
 logger = get_logger(name="ListmonkMCP")
 logger.setLevel(logging.DEBUG)
@@ -219,7 +220,7 @@ def register_listmonk_imports_tools(mcp: FastMCP):
 def _dispatch_campaign_action(action: str, client: Any, kwargs: dict[str, Any]) -> Any:
     """Call the ``ListmonkAPI`` method for one resolved ``listmonk_campaigns`` action."""
     if action == "get_campaigns":
-        return {"results": client.get_campaigns(**kwargs)}
+        return {"results": [with_link_keys(c) for c in client.get_campaigns(**kwargs)]}
     if action == "get_campaign":
         return client.get_campaign(**kwargs)
     if action == "get_campaign_preview":
