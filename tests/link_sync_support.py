@@ -94,3 +94,24 @@ async def sync_records(
     entities = [e for changes in ingest.changes for e in changes.entities]
     relationships = [r for changes in ingest.changes for r in changes.relationships]
     return report, entities, relationships
+
+
+async def served_edges(package: str, source_id: str) -> tuple[Any, ...]:
+    """The edges of ``source_id`` as the served ``connector://resources`` declares them.
+
+    Reads the resource end to end through the in-process server and parses it
+    again, so a declaration that cannot be served or read back fails here.
+    """
+    from fastmcp import Client
+    from scion_sdk.connector import build_server
+    from scion_sdk.manifest.sources import IngestSourceDeclaration
+
+    _, mcp = build_server(
+        package, command_args=["--transport", "stdio", "--auth-type", "none"]
+    )
+    async with Client(mcp) as client:
+        contents = await client.read_resource("connector://resources")
+    declaration = IngestSourceDeclaration.model_validate_json(contents[0].text)
+    source = declaration.source(source_id)
+    assert source is not None, source_id
+    return source.edges

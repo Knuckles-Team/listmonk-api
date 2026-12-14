@@ -5,7 +5,7 @@ from __future__ import annotations
 from types import SimpleNamespace
 
 import pytest
-from link_sync_support import sync_records
+from link_sync_support import served_edges, sync_records
 from scion_sdk.ingest import load_declaration
 from scion_sdk.links.contracts import declaration_problem
 
@@ -89,3 +89,11 @@ async def test_a_text_with_no_incident_number_refuses_its_edge_not_the_run() -> 
         "incident-timeline-link",
     )
     assert {r.source.id for r in relationships} == {"7"}
+
+
+@pytest.mark.spec("CONN-LISTMONK-API-CONNECTOR-CONTENT-R004")
+async def test_the_served_resources_declaration_carries_the_edges() -> None:
+    edges = await served_edges("listmonk_api", "listmonk-campaigns")
+    assert {(e.contract, e.role, e.relationship) for e in edges} == {
+        ("incident-timeline-link", "reference", "timelineOf")
+    }
