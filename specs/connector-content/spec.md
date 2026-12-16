@@ -82,3 +82,5 @@ The `listmonk-mcp` server serves its packaged skills, prompts and ontology to an
 |---|---|---|---|---|
 | FR-001 | `CONN-LISTMONK-API-CONNECTOR-CONTENT-R001` | [plan.md](plan.md) | T-001 | [test-spec.md](test-spec.md) |
 | FR-002 | `CONN-LISTMONK-API-CONNECTOR-CONTENT-R002` | [plan.md](plan.md) | T-002 | [test-spec.md](test-spec.md) |
+
+Cross-repo ID: PIPE-PAGES-R071 (pipelines' video hosting rule — the release-asset publication of CONN-LISTMONK-API-CONNECTOR-CONTENT-R007; it resolves against pipelines' main when its hosting PR merges).
