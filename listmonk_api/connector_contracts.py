@@ -820,5 +820,14 @@ ROLES = (
 #: What each hand-written tool does: read, write (adds or edits, recoverable) or destructive
 #: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
 EFFECTS = {
+    "listmonk_create_campaign": "write",
+    "listmonk_create_list": "write",
+    "listmonk_create_subscriber": "write",
+    "listmonk_edit_list": "write",
+    "listmonk_import_subscribers": "write",
     "listmonk_ingest": "write",
+    "listmonk_set_campaign_status": "destructive",
+    "listmonk_set_default_template": "write",
+    "listmonk_transactional_message": "destructive",
+    "listmonk_upload_media": "write",
 }

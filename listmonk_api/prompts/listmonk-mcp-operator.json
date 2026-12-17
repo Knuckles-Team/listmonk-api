@@ -8,13 +8,15 @@
     },
     "guardrails": {
       "approval_required": [
-        "call listmonk_delete_campaign, listmonk_delete_media, listmonk_delete_subscriber_import or listmonk_delete_template only after the person names the item and agrees",
-        "call listmonk_set_campaign_status with scheduled, running or cancelled only after the person approves the campaign id, audience and time",
-        "call listmonk_import_subscribers or listmonk_transactional_message only after the person approves the file or recipient and the content",
         "call listmonk_delete_campaign",
+        "call listmonk_delete_campaign, listmonk_delete_media, listmonk_delete_subscriber_import or listmonk_delete_template only after the person names the item and agrees",
         "call listmonk_delete_media",
         "call listmonk_delete_subscriber_import",
-        "call listmonk_delete_template"
+        "call listmonk_delete_template",
+        "call listmonk_import_subscribers or listmonk_transactional_message only after the person approves the file or recipient and the content",
+        "call listmonk_set_campaign_status with scheduled, running or cancelled only after the person approves the campaign id, audience and time",
+        "listmonk_set_campaign_status",
+        "listmonk_transactional_message"
       ],
       "never": [
         "expose a credential or a secret value",

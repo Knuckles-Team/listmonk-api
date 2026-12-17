@@ -67,6 +67,7 @@
     "guardrails": {
       "approval_required": [
         "call listmonk_set_campaign_status with scheduled, running or cancelled: the person approves the exact campaign id, audience and time first",
+        "listmonk_set_campaign_status",
         "widening the audience of an approved campaign"
       ],
       "never": [
