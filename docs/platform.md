@@ -74,10 +74,8 @@ create an **API user / token** (Settings → Users) to authenticate `listmonk-ap
 
 ```bash
 export LISTMONK_URL=https://listmonk.example.invalid
+export LISTMONK_USERNAME=api-user
 export LISTMONK_TOKEN=your-api-token
-# Or, with basic auth:
-# export LISTMONK_USERNAME=admin
-# export LISTMONK_PASSWORD=your-listmonk-password
 
 listmonk-mcp --transport streamable-http --host 0.0.0.0 --port 8000
 ```

@@ -108,10 +108,9 @@ set:
 
 | Var | Default | Meaning |
 |---|---|---|
-| `LISTMONK_URL` | `http://localhost:8080` | Base URL of the Listmonk instance |
-| `LISTMONK_TOKEN` | `""` | Bearer / API token for authorization |
-| `LISTMONK_USERNAME` | `""` | Username for basic auth (when token is empty) |
-| `LISTMONK_PASSWORD` | `""` | Password for basic auth (when token is empty) |
+| `LISTMONK_URL` | `https://listmonk.example.invalid` (placeholder; always set it) | Base URL of the Listmonk instance |
+| `LISTMONK_TOKEN` | `""` | Access token of the Listmonk API user |
+| `LISTMONK_USERNAME` | `""` | The API user the token belongs to (see [Authentication](configuration.md#authentication)) |
 | `HOST` | `0.0.0.0` | Bind address (HTTP transports) |
 | `PORT` | `8000` | Bind port (HTTP transports) |
 | `TRANSPORT` | `stdio` | `stdio`, `streamable-http`, or `sse` |

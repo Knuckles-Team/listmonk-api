@@ -6,6 +6,33 @@ repository README and the installed command's `--help` output. Runtime values
 must be injected by the launcher; they do not belong in source, packaged skill
 content, traces, or generated reports.
 
+## Authentication
+
+Listmonk authenticates API requests with an API user and its access token, sent as
+`Authorization: token <user>:<token>` (Listmonk rejects `Bearer`). Create the API
+user in the Listmonk admin console, then set:
+
+| Setting | Meaning |
+|---|---|
+| `LISTMONK_URL` | Base URL of your Listmonk server. The packaged default is a placeholder, so always set it. |
+| `LISTMONK_USERNAME` | The API user name. Prepended to the token when the token does not already read `user:token`. |
+| `LISTMONK_TOKEN` | The access token of that API user. |
+| `LISTMONK_TLS_PROFILE` / `LISTMONK_TLS_PROFILE_REF` | Named TLS profile (or a runtime reference to one) for servers behind a private certificate authority. Peer and hostname verification stay mandatory. |
+
+Rejected credentials surface as an authentication error that names only the
+error type, never the secret. There is no username-and-password login: use an API
+user token.
+
+## Tool toggles
+
+Each tool can be switched off with its own setting, all enabled by default:
+`LISTMONK_CAMPAIGNSTOOL`, `LISTMONK_IMPORTSTOOL`, `LISTMONK_INGESTTOOL`,
+`LISTMONK_LISTSTOOL`, `LISTMONK_MEDIATOOL`, `LISTMONK_SUBSCRIBERSTOOL`,
+`LISTMONK_TEMPLATESTOOL` and `LISTMONK_TXTOOL`. Set one to `False` to hide the
+matching tool (`listmonk_campaigns`, `listmonk_imports`, `listmonk_ingest`,
+`listmonk_lists`, `listmonk_media`, `listmonk_subscribers`,
+`listmonk_templates`, `listmonk_tx`).
+
 ## Capability configuration
 
 The current capability surface is defined by three versioned artifacts:
