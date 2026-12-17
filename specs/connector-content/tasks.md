@@ -10,3 +10,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T004 [US1] CONN-LISTMONK-API-CONNECTOR-CONTENT-R003.2 Regenerate the client and the served surface from the pinned Listmonk API specification so the 4 method-mismatched bindings match the specification's methods; bound test `tests/test_surface_contracts.py::test_method_mismatches_are_reconciled` (planned).
 - [x] T005 [US1] CONN-LISTMONK-API-CONNECTOR-CONTENT-R004 Campaigns reference the incident timeline link.
 - [ ] T006 [US1] CONN-LISTMONK-API-CONNECTOR-CONTENT-R005 Serve the surface through the package aggregator: keep the declaration module as the re-export, keep the served surface byte-identical and bind the differential test.
+- [ ] T007 [US1] CONN-LISTMONK-API-CONNECTOR-CONTENT-R006 The connector declares what it provides to the core.
