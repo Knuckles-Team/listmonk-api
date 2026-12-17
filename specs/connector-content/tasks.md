@@ -13,3 +13,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T007 [US1] CONN-LISTMONK-API-CONNECTOR-CONTENT-R006 Campaign manager agent: turn a newsletter request into a reviewed campaign.
 - [ ] T008 [US1] CONN-LISTMONK-API-CONNECTOR-CONTENT-R007 Operator agent: maintain lists, subscribers, templates, media and campaign records.
 - [ ] T009 [US1] CONN-LISTMONK-API-CONNECTOR-CONTENT-R008 The connector declares what it provides to the core.
+- [ ] T010 [US1] CONN-LISTMONK-API-CONNECTOR-CONTENT-R009 Every hand-written tool states its effect: read, write or destructive.
