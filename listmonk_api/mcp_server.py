@@ -43,7 +43,7 @@ logger.setLevel(logging.DEBUG)
 
 _PROMPT_AGENT = json.loads(
     (
-        Path(__file__).parent / "prompts/listmonk-mcp-listmonk-administrator.json"
+        Path(__file__).parent / "prompts/listmonk-mcp-operator.json"
     ).read_text(encoding="utf-8")
 )["agent"]
 

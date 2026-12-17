@@ -6,6 +6,8 @@ Governing spec: [spec.md](spec.md).
 |---|---|---|---|
 | T-001 | `CONN-LISTMONK-API-CONNECTOR-CONTENT-R001` | `tests/test_default_content_surfaces.py` | The listings include the packaged skills, ontology and prompts. |
 | T-002 | `CONN-LISTMONK-API-CONNECTOR-CONTENT-R002` | `tests/test_pack_extends_core.py` | No core term is redeclared and no retired IRI base remains. |
+| T-003 | `CONN-LISTMONK-API-CONNECTOR-CONTENT-R006` | `tests/test_agent_rows.py` | The prompt `listmonk-campaign-manager` has exactly one row and the row names only tools the prompt holds. |
+| T-004 | `CONN-LISTMONK-API-CONNECTOR-CONTENT-R007` | `tests/test_agent_rows.py` | The prompt `listmonk-mcp-operator` has exactly one row and the row names only tools the prompt holds. |
 
 ## Row test entries
 

@@ -65,11 +65,15 @@ The `listmonk-mcp` server serves its packaged skills, prompts and ontology to an
 
 - **FR-001**: Default content. Rows: `CONN-LISTMONK-API-CONNECTOR-CONTENT-R001`.
 - **FR-002**: Pack extends only the core ontology. Rows: `CONN-LISTMONK-API-CONNECTOR-CONTENT-R002`.
+- **FR-003**: Campaign manager agent: turn a newsletter request into a reviewed campaign. Rows: `CONN-LISTMONK-API-CONNECTOR-CONTENT-R006`.
+- **FR-004**: Operator agent: maintain lists, subscribers, templates, media and campaign records. Rows: `CONN-LISTMONK-API-CONNECTOR-CONTENT-R007`.
 
 ## Success Criteria
 
 - **SC-001**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Rows: `CONN-LISTMONK-API-CONNECTOR-CONTENT-R001`.
 - **SC-002**: No pack term redeclares a core term and no retired IRI base remains. Rows: `CONN-LISTMONK-API-CONNECTOR-CONTENT-R002`.
+- **SC-003**: The prompt `listmonk-campaign-manager` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-LISTMONK-API-CONNECTOR-CONTENT-R006`.
+- **SC-004**: The prompt `listmonk-mcp-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-LISTMONK-API-CONNECTOR-CONTENT-R007`.
 
 ## Assumptions
 
@@ -82,3 +86,5 @@ The `listmonk-mcp` server serves its packaged skills, prompts and ontology to an
 |---|---|---|---|---|
 | FR-001 | `CONN-LISTMONK-API-CONNECTOR-CONTENT-R001` | [plan.md](plan.md) | T-001 | [test-spec.md](test-spec.md) |
 | FR-002 | `CONN-LISTMONK-API-CONNECTOR-CONTENT-R002` | [plan.md](plan.md) | T-002 | [test-spec.md](test-spec.md) |
+| FR-003 | `CONN-LISTMONK-API-CONNECTOR-CONTENT-R006` | [plan.md](plan.md) | T-003 | [test-spec.md](test-spec.md) |
+| FR-004 | `CONN-LISTMONK-API-CONNECTOR-CONTENT-R007` | [plan.md](plan.md) | T-004 | [test-spec.md](test-spec.md) |

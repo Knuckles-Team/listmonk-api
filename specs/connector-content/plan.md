@@ -53,6 +53,8 @@ The repository pre-commit hooks apply: `ruff-format`, `connector-standard`, `sec
 ## Production caller chain
 
 1. `CONN-LISTMONK-API-CONNECTOR-CONTENT-R001`: the scion_sdk.connector entry point listmonk-mcp in pyproject.toml resolves to listmonk_api/__init__.py::connector, which the listmonk-mcp console script (scion_sdk.cli:serve) serves; the packaged skills and ontology directories are listmonk_api/skills and listmonk_api/ontology, and register_prompts in listmonk_api/mcp_server.py (line 460) adds the prompts.
+2. `CONN-LISTMONK-API-CONNECTOR-CONTENT-R006`: MCP `prompts/list` -> `listmonk_api/prompts/listmonk-campaign-manager.json` served by the SDK from the package.
+3. `CONN-LISTMONK-API-CONNECTOR-CONTENT-R007`: MCP `prompts/list` -> `listmonk_api/prompts/listmonk-mcp-operator.json` served by the SDK from the package.
 
 ## Cross-repo seams
 
