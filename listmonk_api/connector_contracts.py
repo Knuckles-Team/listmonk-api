@@ -723,6 +723,22 @@ LINKS = (
         prompts=("listmonk-mcp-operator",),
     ),
     SurfaceLink(
+        task="listmonk-campaign-manager",
+        tools=(
+            "listmonk_get_lists",
+            "listmonk_get_list",
+            "listmonk_get_templates",
+            "listmonk_get_template_preview",
+            "listmonk_get_campaigns",
+            "listmonk_get_campaign",
+            "listmonk_create_campaign",
+            "listmonk_get_campaign_preview",
+            "listmonk_set_campaign_status",
+            "listmonk_get_campaign_stats",
+        ),
+        prompts=("listmonk-campaign-manager",),
+    ),
+    SurfaceLink(
         task="listmonk-api-development",
         tools=(
             "listmonk_create_campaign",
@@ -819,6 +835,21 @@ LOCATIONS = (
 )
 
 ROLES = (
+    BusinessRole(
+        name="campaign manager",
+        tasks=(
+            "listmonk-get-lists",
+            "listmonk-get-list",
+            "listmonk-get-templates",
+            "listmonk-get-template-preview",
+            "listmonk-get-campaigns",
+            "listmonk-get-campaign",
+            "listmonk-create-campaign",
+            "listmonk-get-campaign-preview",
+            "listmonk-set-campaign-status",
+            "listmonk-get-campaign-stats",
+        ),
+    ),
     BusinessRole(
         name="listmonk administrator",
         tasks=(

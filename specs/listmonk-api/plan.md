@@ -75,6 +75,7 @@ The repository pre-commit hooks apply: `ruff-format`, `connector-standard`, `sec
 2. `CONN-LISTMONK-API-R002`: the listmonk-mcp console script (pyproject.toml scripts, scion_sdk.cli:serve) loads the scion_sdk.connector entry point listmonk_api/__init__.py::connector, which registers listmonk_api/mcp_server.py tool functions that call the client built by listmonk_api/auth.py::get_client.
 3. `CONN-LISTMONK-API-R003`: the listmonk-mcp console script (pyproject.toml scripts, scion_sdk.cli:serve) loads the scion_sdk.connector entry point listmonk_api/__init__.py::connector, which registers listmonk_api/mcp_server.py tool functions that call the client built by listmonk_api/auth.py::get_client.
 4. `CONN-LISTMONK-API-R004`: the scion_sdk.connector entry point listmonk-mcp in pyproject.toml resolves to listmonk_api/__init__.py::connector, and listmonk_api/kg_ingest.py::ingest_entities and ingest_documents submit through the listmonk_api/kg_ingest.py::_BINDING IngestBinding (line 28) reached by the listmonk_ingest tool in listmonk_api/mcp_server.py.
+5. `CONN-LISTMONK-API-R006`: MCP `prompts/list` reaches `listmonk_api/prompts/listmonk-campaign-manager.json`, which `listmonk_api/connector_contracts.py` binds to the served campaign, list and template tools through the `campaign manager` role and the `listmonk-campaign-manager` link.
 
 ## Cross-repo seams
 
