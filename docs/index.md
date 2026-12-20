@@ -1,17 +1,23 @@
-# listmonk-api
+# Listmonk
 
-A Python **API client, MCP Server, and A2A agent** for [Listmonk](https://listmonk.app/)
-— the self-hosted newsletter and mailing-list manager — built on the scion-sdk
-ecosystem.
+Connects to Listmonk: list subscribers and campaigns, read open and click stats, create lists, upload media, and send messages.
 
-!!! info "Official documentation"
-    This site is the canonical reference for `listmonk-api`, maintained alongside every
-    release.
+**Ask your agent**
 
-[![PyPI](https://img.shields.io/pypi/v/listmonk-api)](https://pypi.org/project/listmonk-api/)
-![MCP Server](https://badge.mcpx.dev?type=server 'MCP Server')
-[![License](https://img.shields.io/pypi/l/listmonk-api)](https://github.com/Knuckles-Team/listmonk-api/blob/main/LICENSE)
-[![GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/Knuckles-Team/listmonk-api)
+- How many subscribers are on the newsletter list?
+- What were the open rates for the last campaign?
+- Which templates do we have for the weekly email?
+
+**Use it through Arbora.** Connect your assistant once with `arbora plugin install --harness <your harness>`,
+then ask in plain words, or look for its tools with `find(intent="Listmonk tools")`. [How to use Arbora](/use/).
+
+**Install it on its own**
+
+```
+pip install listmonk-api
+```
+
+**What needs your approval.** Anything that changes data asks first, for example `listmonk_create_campaign`, `listmonk_create_list`, `listmonk_create_subscriber`, `listmonk_delete_campaign`.
 
 ## Overview
 
