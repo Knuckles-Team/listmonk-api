@@ -29,6 +29,8 @@ No other owner states the listmonk authentication scheme.
 
 See [requirements.md](requirements.md), [plan.md](plan.md), and [test-spec.md](test-spec.md).
 
+- **FR-005**: A campaign starts once for the approved text and audience, and opt-outs are read back. Rows: `CONN-LISTMONK-API-R010`.
+
 ## Scope and interfaces
 
 In scope: the rows of [requirements.md](requirements.md). Out of scope: the SDK modules and the engine, which own the shared capabilities.
@@ -78,11 +80,21 @@ The connector must authenticate to listmonk as an API user.
 2. **Given** the connector is configured, **When** the behaviour of row `CONN-LISTMONK-API-R002` (credential shapes) is exercised, **Then** `tests/test_token_auth.py::test_combined_user_token_is_used_as_given` and `::test_token_without_username_is_sent_as_given` must pass.
 3. **Given** the connector is configured, **When** the behaviour of row `CONN-LISTMONK-API-R003` (wiring) is exercised, **Then** `tests/test_token_auth.py::test_auth_client_reads_listmonk_username` must observe the header through `get_client`.
 
+### User Story 2 - Send an approved campaign once (Priority: P2)
+
+A small business sends an approved text to an approved audience and respects each opt-out.
+
+**Acceptance Scenarios**:
+
+1. **Given** an approved text, **When** the draft differs by one character, **Then** the start refuses (`CONN-LISTMONK-API-R010.3`).
+2. **Given** an unsubscribe, **When** the opt-outs are read, **Then** the contact returns once (`CONN-LISTMONK-API-R010.4`).
+
 ### Edge Cases
 
 - If `CONN-LISTMONK-API-R001` is not met, its proving test fails: token scheme.
 - If `CONN-LISTMONK-API-R002` is not met, its proving test fails: credential shapes.
 - If `CONN-LISTMONK-API-R003` is not met, its proving test fails: wiring.
+- A recipient unsubscribes between the draft and the start: the service leaves the address out (`CONN-LISTMONK-API-R010.2`).
 
 ## Requirements
 
@@ -97,6 +109,7 @@ The connector must authenticate to listmonk as an API user.
 - **SC-002**: `tests/test_token_auth.py::test_combined_user_token_is_used_as_given` and `::test_token_without_username_is_sent_as_given` must pass. Rows: `CONN-LISTMONK-API-R002`.
 - **SC-003**: `tests/test_token_auth.py::test_auth_client_reads_listmonk_username` must observe the header through `get_client`. Rows: `CONN-LISTMONK-API-R003`.
 - **SC-004**: Every connector name in the package is `listmonk-mcp`. Rows: `CONN-LISTMONK-API-R004`.
+- **SC-005**: No campaign starts with a text or an audience that differs from the approval. Rows: `CONN-LISTMONK-API-R010.3`.
 
 ## Assumptions
 
@@ -111,3 +124,7 @@ The connector must authenticate to listmonk as an API user.
 | FR-002 | `CONN-LISTMONK-API-R002` | [plan.md](plan.md) | T-002 | [test-spec.md](test-spec.md) |
 | FR-003 | `CONN-LISTMONK-API-R003` | [plan.md](plan.md) | T-003 | [test-spec.md](test-spec.md) |
 | FR-004 | `CONN-LISTMONK-API-R004` | [plan.md](plan.md) | T-004 | [test-spec.md](test-spec.md) |
+
+## Overlap check
+
+Considered: `twenty-mcp` (it holds prospects and drafts and sends nothing), the mail connectors of the fleet (personal mailboxes without list unsubscribe) and `erpnext-agent` (business documents). None sends list mail with an unsubscribe record, so this connector does.
