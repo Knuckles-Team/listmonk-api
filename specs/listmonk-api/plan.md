@@ -104,4 +104,4 @@ The rows of `CONN-LISTMONK-API-R010` start at the host call, reach the served to
 
 ## Cross-repo seams
 
-none
+- Contract — shared vocabulary, roles and write rules: `CONN-LISTMONK-API-R010.1`. Contract: [household-and-outreach-seam.md](contracts/household-and-outreach-seam.md).
