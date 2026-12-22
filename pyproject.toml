@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "listmonk-api"
-version = "2.3.10"
+version = "2.4.0"
 description = "Agent package for Listmonk"
 readme = "README.md"
 authors = [{ name = "Repository Maintainers", email = "maintainers@knuckles.team" }]
@@ -70,3 +70,12 @@ debug_apt = ["default-jre", "ripgrep", "tree", "fd-find", "curl", "nano", "build
 
 [tool.ruff]
 extend-exclude = ["tests", "scripts"]
+
+[[tool.autoversioner.exclude]]
+glob = "listmonk_api/skills/*/SKILL.md"
+contains = "version: "
+reason = "The metadata of a skill carries the skill's own version, not the package's."
+
+[[tool.autoversioner.exclude]]
+glob = ".specify/*/*"
+reason = "Dated reports and task lists name the version that they were written for."

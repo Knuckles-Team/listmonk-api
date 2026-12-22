@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [2.4.0] - 2026-12-22
+
+### Breaking
+- Every tool that changes listmonk is served as destructive and asks for a confirmation. New in that list: `listmonk_create_campaign`, `listmonk_create_list`, `listmonk_create_subscriber`, `listmonk_edit_list`, `listmonk_import_subscribers`, `listmonk_set_default_template`, `listmonk_transactional_message` and `listmonk_upload_media`.
+- `listmonk_set_campaign_status` is removed. Use `listmonk_start_campaign`, `listmonk_pause_campaign` or `listmonk_cancel_campaign`.
+
+### Changed
+- `listmonk_ingest` is declared `write`: it reads listmonk and changes only the graph.
+- The wheel holds only the `listmonk_api` package.
+
 ## [2.3.10] - 2026-12-03
 
 ### Changed
