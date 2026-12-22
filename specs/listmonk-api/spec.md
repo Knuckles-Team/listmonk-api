@@ -33,6 +33,10 @@ See [requirements.md](requirements.md), [plan.md](plan.md), and [test-spec.md](t
 
 In scope: the rows of [requirements.md](requirements.md). Out of scope: the SDK modules and the engine, which own the shared capabilities.
 
+## Overlap check
+
+Considered: `twenty-mcp` (it holds prospects and drafts and sends nothing), the mail connectors of the fleet (personal mailboxes without list unsubscribe) and `erpnext-agent` (business documents). None sends list mail with an unsubscribe record, so this connector does.
+
 ## Cross-connector use cases
 
 ### CQ-1 — Which campaigns report on a given incident?

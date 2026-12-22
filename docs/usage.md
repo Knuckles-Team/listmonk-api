@@ -14,7 +14,7 @@ tag-based permissions.
 |---|---|---|
 | `listmonk_subscribers` | `LISTMONK_SUBSCRIBERSTOOL` | `get_subscribers`, `get_subscriber`, `get_subscribers_from_list`, `create_subscriber` |
 | `listmonk_lists` | `LISTMONK_LISTSTOOL` | `get_lists`, `get_list`, `create_list`, `edit_list` |
-| `listmonk_campaigns` | `LISTMONK_CAMPAIGNSTOOL` | `get_campaigns`, `get_campaign`, `get_campaign_preview`, `get_campaign_stats`, `create_campaign`, `set_campaign_status`, `delete_campaign` |
+| `listmonk_campaigns` | `LISTMONK_CAMPAIGNSTOOL` | `get_campaigns`, `get_campaign`, `get_campaign_preview`, `get_campaign_stats`, `create_campaign`, `start_campaign`, `pause_campaign`, `cancel_campaign`, `delete_campaign` |
 | `listmonk_media` | `LISTMONK_MEDIATOOL` | `get_media`, `upload_media`, `delete_media` |
 | `listmonk_templates` | `LISTMONK_TEMPLATESTOOL` | `get_templates`, `get_template`, `get_template_preview`, `set_default_template`, `delete_template` |
 | `listmonk_imports` | `LISTMONK_IMPORTSTOOL` | `get_subscriber_import_status`, `get_subscriber_import_logs`, `import_subscribers`, `delete_subscriber_import` |

@@ -78,10 +78,11 @@ Auto-generated — do not edit between the markers below.
 #### Verbose 1:1 API-mapped tools (`MCP_TOOL_MODE=verbose` or `both`)
 
 <details>
-<summary>28 per-operation tools — one per public API method (click to expand)</summary>
+<summary>30 per-operation tools — one per public API method (click to expand)</summary>
 
 | MCP Tool | Toggle Env Var | Description |
 |----------|----------------|-------------|
+| `listmonk_cancel_campaign` | `LISTMONK_APITOOL` | Cancel a mailing for good. |
 | `listmonk_create_campaign` | `LISTMONK_APITOOL` | Invoke the create_campaign operation. |
 | `listmonk_create_list` | `LISTMONK_APITOOL` | Invoke the create_list operation. |
 | `listmonk_create_subscriber` | `LISTMONK_APITOOL` | Invoke the create_subscriber operation. |
@@ -106,14 +107,15 @@ Auto-generated — do not edit between the markers below.
 | `listmonk_get_template_preview` | `LISTMONK_APITOOL` | Invoke the get_template_preview operation. |
 | `listmonk_get_templates` | `LISTMONK_APITOOL` | Invoke the get_templates operation. |
 | `listmonk_import_subscribers` | `LISTMONK_APITOOL` | Invoke the import_subscribers operation. |
-| `listmonk_set_campaign_status` | `LISTMONK_APITOOL` | Invoke the set_campaign_status operation. |
+| `listmonk_pause_campaign` | `LISTMONK_APITOOL` | Pause a running mailing. |
 | `listmonk_set_default_template` | `LISTMONK_APITOOL` | Invoke the set_default_template operation. |
+| `listmonk_start_campaign` | `LISTMONK_APITOOL` | Start a mailing now or schedule it. |
 | `listmonk_transactional_message` | `LISTMONK_APITOOL` | Invoke the transactional_message operation. |
 | `listmonk_upload_media` | `LISTMONK_APITOOL` | Invoke the upload_media operation. |
 
 </details>
 
-_8 action-routed tool(s) · 28 verbose 1:1 tool(s). Each is enabled unless its `<DOMAIN>TOOL` toggle is set false; `MCP_TOOL_MODE` selects the surface (**`intent` default** — the six verb-tools, granular set loaded on demand · `condensed` action-routed · `verbose` 1:1 · `both`). Auto-generated — do not edit._
+_8 action-routed tool(s) · 30 verbose 1:1 tool(s). Each is enabled unless its `<DOMAIN>TOOL` toggle is set false; `MCP_TOOL_MODE` selects the surface (**`intent` default** — the six verb-tools, granular set loaded on demand · `condensed` action-routed · `verbose` 1:1 · `both`). Auto-generated — do not edit._
 <!-- MCP-TOOLS-TABLE:END -->
 
 ### Dynamic Tool Selection & Visibility

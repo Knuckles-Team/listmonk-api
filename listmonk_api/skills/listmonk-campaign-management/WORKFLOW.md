@@ -37,14 +37,15 @@ whose keys are passed straight to the client method.
 
 | Condensed tool | Actions |
 |----------------|---------|
-| `listmonk_campaigns` | `get_campaigns`, `get_campaign`, `get_campaign_preview`, `get_campaign_stats`, `create_campaign`, `set_campaign_status`, `delete_campaign` |
+| `listmonk_campaigns` | `get_campaigns`, `get_campaign`, `get_campaign_preview`, `get_campaign_stats`, `create_campaign`, `start_campaign`, `pause_campaign`, `cancel_campaign`, `delete_campaign` |
 
 ### Key parameters
-- `campaign_id` — required for get_campaign / preview / stats / set_campaign_status / delete.
+- `campaign_id` — required for get_campaign / preview / stats / start / pause / cancel / delete.
 - `create_campaign` fields: `name`, `subject`, `lists` (list of list_ids), `from_email`,
   `type` (`regular`|`optin`), `content_type` (`html`|`richtext`|`plain`|`markdown`),
   `body`, optional `template_id`, `send_at`, `tags`, `media` (uploaded media ids).
-- `set_campaign_status` takes `campaign_id` + `data:{"status": ...}`.
+- `start_campaign` takes `campaign_id` and sends the mailing now. With `at_send_time: true` it schedules the mailing for `send_at`.
+- `pause_campaign` and `cancel_campaign` take only `campaign_id`. They never start a mailing.
 - `get_campaigns` supports `order_by` (name/status/created_at/updated_at), `order`
   (ASC/DESC), `per_page`, `max_pages`.
 
@@ -59,7 +60,7 @@ Create an HTML campaign against two lists:
 ```
 Schedule it to run:
 ```json
-{"campaign_id":42,"data":{"status":"scheduled"}}
+{"campaign_id":42,"at_send_time":true}
 ```
 Preview rendered content / read live stats:
 ```json
@@ -70,8 +71,7 @@ Preview rendered content / read live stats:
 - `params_json` is a **string** of JSON, not an object — serialize it.
 - The create payload key is **`type`** (regular/optin), not `send_type`; the model
   maps it via a pydantic alias, so pass `type`.
-- Always preview and confirm `from_email` + `lists` before `set_campaign_status` to
-  `scheduled`/`running` — a running campaign starts sending immediately.
+- Always preview and confirm `from_email` + `lists` before `start_campaign` — a running campaign starts sending immediately.
 - `get_campaign_stats` only returns data for a **running** campaign
   (`/campaigns/{id}/running/stats`).
 - `media` is a list of already-uploaded media **ids** (upload first via `listmonk_media`).

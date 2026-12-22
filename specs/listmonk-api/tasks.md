@@ -9,3 +9,5 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [x] T003 [US1] CONN-LISTMONK-API-R003 Wiring.
 - [x] T004 [US1] CONN-LISTMONK-API-R004 Fleet name.
 - [x] T005 [US1] CONN-LISTMONK-API-R005 Serve the scion-sdk 0.17 line: move the pin, relock, and bind the test.
+- [x] T011 [US1] CONN-LISTMONK-API-R011 Declare the effect of every tool and bind the reviewed list.
+- [x] T012 [US1] CONN-LISTMONK-API-R012 Split the campaign status tool into start, pause and cancel.

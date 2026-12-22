@@ -22,9 +22,13 @@ Run `pytest tests/test_token_auth.py`. Run `pipelines-hook spec-standard`.
 ## Row test entries
 
 - `CONN-LISTMONK-API-R005`: `tests/test_scion_0_17.py::test_the_scion_sdk_0_17_line_is_served` — parses pyproject.toml, asserts every scion-sdk requirement holds >=0.17.1,<0.18, reads uv.lock for a resolved 0.17.x scion-sdk, and imports the SDK RefusalError the served refusals ride on.
+- `CONN-LISTMONK-API-R011`: `tests/test_reviewed_effects.py::test_every_served_tool_has_its_reviewed_effect` builds the server, and asserts the two hints of every tool and that exactly the destructive tools take `confirm`.
+- `CONN-LISTMONK-API-R012`: `tests/test_reviewed_effects.py::test_a_stop_tool_takes_no_argument_that_could_start_a_mailing` asserts the arguments of the three tools; `::test_each_tool_sends_exactly_its_own_status` asserts the request of each one.
 
 ## Failure modes
 
 | Row | Invalid input | Missing dependency | Concurrency or race | Partial failure | Retry and idempotency | Timeout or limit | Authz boundary | Upgrade, migration, rollback |
 |---|---|---|---|---|---|---|---|---|
 | `CONN-LISTMONK-API-R005` | n/a: the row reads a manifest and a lock, it takes no input | n/a: the dependency set is fixed by pyproject.toml | n/a: resolution is single-threaded at build time | n/a: the manifest and the lock resolve whole or not at all | n/a: reading them is a pure read | n/a: no I/O beyond the local files | n/a: the row holds no credential | `CONN-LISTMONK-API-R005` (the bound test fails when a pin leaves the 0.17 line or the lock resolves another line) |
+| `CONN-LISTMONK-API-R011` | n/a: the row takes no input | n/a: the declarations are part of the package | n/a: the declarations are constants | n/a: the server builds whole or not at all | n/a: listing tools is a pure read | n/a: no request is sent | `CONN-LISTMONK-API-R011` (a destructive call without a confirmation is refused) | `CONN-LISTMONK-API-R011` (a new or renamed tool fails the test until it is reviewed) |
+| `CONN-LISTMONK-API-R012` | `CONN-LISTMONK-API-R012` (no tool takes a status, so a wrong one cannot be sent) | n/a: the client raises the error of an unreachable listmonk, as for every call | n/a: listmonk decides the order of two status changes | n/a: one request | `CONN-LISTMONK-API-R012` (the same call sets the same status) | n/a: the client timeout bounds the request, as for every call | `CONN-LISTMONK-API-R011` (each of the three asks for a confirmation) | `CONN-LISTMONK-API-R012` (the free status tool is gone, and the start tool carries its two uses) |

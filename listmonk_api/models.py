@@ -61,10 +61,6 @@ class CampaignCreateRequest(BaseModel):
     media: list[int] | None = None
 
 
-class CampaignStatusRequest(BaseModel):
-    status: str  # 'scheduled', 'running', 'paused', 'cancelled'
-
-
 class MediaUploadRequest(BaseModel):
     file: str
 

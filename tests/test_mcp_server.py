@@ -282,15 +282,17 @@ def test_listmonk_campaigns_tool(mock_client, mock_ctx):
     )
     assert res == {"id": 2}
 
-    # set_campaign_status
-    mock_client.set_campaign_status.return_value = {"success": True}
-    res = tool.fn(
-        action="set_campaign_status",
-        params_json='{"campaign_id": 1, "data": {"status": "paused"}}',
-        client=mock_client,
-        ctx=mock_ctx,
-    )
-    assert res == {"success": True}
+    # start, pause and cancel
+    for action in ("start_campaign", "pause_campaign", "cancel_campaign"):
+        getattr(mock_client, action).return_value = {"success": True}
+        res = tool.fn(
+            action=action,
+            params_json='{"campaign_id": 1}',
+            client=mock_client,
+            ctx=mock_ctx,
+        )
+        assert res == {"success": True}
+        getattr(mock_client, action).assert_called_once_with(campaign_id=1)
 
     # delete_campaign
     mock_client.delete_campaign.return_value = {"deleted": True}

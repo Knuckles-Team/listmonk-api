@@ -1,3 +1,5 @@
+from scion_sdk.mcp.destructive import destructive_operation
+
 from listmonk_api.api.api_client_base import BaseApiClient, PaginationRequest
 from listmonk_api.models import (
     SubscriberCreateRequest,
@@ -39,6 +41,7 @@ class ListmonkAPI(BaseApiClient):
     def get_subscribers_from_list(self, list_id: int):
         return self.get(f"/subscribers/lists/{list_id}").json()
 
+    @destructive_operation
     def create_subscriber(self, data: SubscriberCreateRequest):
         return self.post("/subscribers", json=data.model_dump(exclude_none=True)).json()
 
