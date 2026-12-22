@@ -1,3 +1,5 @@
+from scion_sdk.mcp.destructive import destructive_operation
+
 from listmonk_api.api.api_client_base import BaseApiClient
 
 
@@ -30,9 +32,11 @@ class ListmonkAPI(BaseApiClient):
     def get_template_preview(self, template_id: int):
         return self.get(f"/templates/{template_id}/preview").json()
 
+    @destructive_operation
     def set_default_template(self, template_id: int):
         return self.put(f"/templates/{template_id}/default").json()
 
+    @destructive_operation
     def delete_template(self, template_id: int):
         return self.delete(f"/templates/{template_id}").json()
 

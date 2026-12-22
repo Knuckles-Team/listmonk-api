@@ -6,7 +6,6 @@ from requests import Response
 from listmonk_api.api_client import ListmonkAPI
 from listmonk_api.models import (
     CampaignCreateRequest,
-    CampaignStatusRequest,
     ImportSubscribersRequest,
     ListCreateRequest,
     ListEditRequest,
@@ -195,13 +194,18 @@ def test_campaign_endpoints(mock_session, client):
     )
 
     # Set Campaign Status
-    status_data = CampaignStatusRequest(status="running")
-    assert client.set_campaign_status(42, status_data) == {"success": True}
-    mock_session.put.assert_called_with(
-        "http://mock-listmonk/campaigns/42/status",
-        json={"status": "running"},
-        timeout=30,
-    )
+    for call, status in [
+        (lambda: client.start_campaign(42), "running"),
+        (lambda: client.start_campaign(42, at_send_time=True), "scheduled"),
+        (lambda: client.pause_campaign(42), "paused"),
+        (lambda: client.cancel_campaign(42), "cancelled"),
+    ]:
+        assert call() == {"success": True}
+        mock_session.put.assert_called_with(
+            "http://mock-listmonk/campaigns/42/status",
+            json={"status": status},
+            timeout=30,
+        )
 
     # Delete Campaign
     assert client.delete_campaign(42) == {"success": True}

@@ -57,6 +57,16 @@ Run `pipelines-hook spec-standard` and `pipelines-hook spec-status --write`.
 
 Accepting a combined `user:token` keeps existing deployments that stored that shape working.
 
+### Reviewed effects and the campaign tools (CONN-LISTMONK-API-R011, CONN-LISTMONK-API-R012)
+
+- **Owner:** this connector. It knows what each call does to listmonk; the SDK owns the declaration, the hints and the confirmation.
+- **Cohesion:** the declaration sits on the client method that sends the request. `EFFECTS` in `listmonk_api/connector_contracts.py` holds only the two tools that the method declaration does not cover.
+- **Dependency direction:** the tools call the client methods, and the client calls the SDK transport. Nothing new points the other way.
+- **Interface depth:** none, the design is concrete code. Three client methods replace one: `start_campaign`, `pause_campaign` and `cancel_campaign`. Each sends one request.
+- **Special cases:** none. No tool takes a status, so no code has to refuse a wrong one.
+- **State:** listmonk owns the status of a campaign and decides which change is legal. The connector stores none.
+- **Environment:** none. The effects are part of the package and no setting changes them.
+
 ## Phase 2: Task approach
 
 `tasks.md` holds one task line per row, producer first.
@@ -75,6 +85,8 @@ The repository pre-commit hooks apply: `ruff-format`, `connector-standard`, `sec
 2. `CONN-LISTMONK-API-R002`: the listmonk-mcp console script (pyproject.toml scripts, scion_sdk.cli:serve) loads the scion_sdk.connector entry point listmonk_api/__init__.py::connector, which registers listmonk_api/mcp_server.py tool functions that call the client built by listmonk_api/auth.py::get_client.
 3. `CONN-LISTMONK-API-R003`: the listmonk-mcp console script (pyproject.toml scripts, scion_sdk.cli:serve) loads the scion_sdk.connector entry point listmonk_api/__init__.py::connector, which registers listmonk_api/mcp_server.py tool functions that call the client built by listmonk_api/auth.py::get_client.
 4. `CONN-LISTMONK-API-R004`: the scion_sdk.connector entry point listmonk-mcp in pyproject.toml resolves to listmonk_api/__init__.py::connector, and listmonk_api/kg_ingest.py::ingest_entities and ingest_documents submit through the listmonk_api/kg_ingest.py::_BINDING IngestBinding (line 28) reached by the listmonk_ingest tool in listmonk_api/mcp_server.py.
+5. `CONN-LISTMONK-API-R011`: the listmonk-mcp console script (scion_sdk.cli:serve) loads listmonk_api/__init__.py::connector, which registers each public method of ListmonkAPI as one tool; the declaration on the method sets the hints and the confirmation.
+6. `CONN-LISTMONK-API-R012`: the listmonk-mcp console script (scion_sdk.cli:serve) loads listmonk_api/__init__.py::connector, which registers each public method of ListmonkAPI as one tool; `start_campaign`, `pause_campaign` and `cancel_campaign` in listmonk_api/api/api_client_campaigns.py send the status.
 
 ## Cross-repo seams
 

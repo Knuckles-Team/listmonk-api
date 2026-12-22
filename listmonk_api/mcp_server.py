@@ -11,6 +11,7 @@ import warnings
 from fastmcp import Context, FastMCP
 from fastmcp.dependencies import Depends
 from fastmcp.utilities.logging import get_logger
+from mcp.types import ToolAnnotations
 from pydantic import Field
 
 with warnings.catch_warnings():
@@ -231,13 +232,12 @@ def _dispatch_campaign_action(action: str, client: Any, kwargs: dict[str, Any]) 
         from listmonk_api.models import CampaignCreateRequest
 
         return client.create_campaign(CampaignCreateRequest(**kwargs))
-    if action == "set_campaign_status":
-        from listmonk_api.models import CampaignStatusRequest
-
-        return client.set_campaign_status(
-            campaign_id=kwargs["campaign_id"],
-            data=CampaignStatusRequest(**kwargs["data"]),
-        )
+    if action == "start_campaign":
+        return client.start_campaign(**kwargs)
+    if action == "pause_campaign":
+        return client.pause_campaign(**kwargs)
+    if action == "cancel_campaign":
+        return client.cancel_campaign(**kwargs)
     if action == "delete_campaign":
         return client.delete_campaign(**kwargs)
     raise ValueError(f"Unknown action: {action}")
@@ -247,7 +247,7 @@ def register_listmonk_campaigns_tools(mcp: FastMCP):
     @mcp.tool(tags={"listmonk_campaigns"})
     def listmonk_campaigns(
         action: str = Field(
-            description="Action to perform. Must be one of: 'get_campaigns', 'get_campaign', 'get_campaign_preview', 'get_campaign_stats', 'create_campaign', 'set_campaign_status', 'delete_campaign'"
+            description="Action to perform. Must be one of: 'get_campaigns', 'get_campaign', 'get_campaign_preview', 'get_campaign_stats', 'create_campaign', 'start_campaign', 'pause_campaign', 'cancel_campaign', 'delete_campaign'"
         ),
         params_json: str = Field(
             default="{}", description="JSON string of parameters to pass to the action."
@@ -270,7 +270,9 @@ def register_listmonk_campaigns_tools(mcp: FastMCP):
             "get_campaign_preview",
             "get_campaign_stats",
             "create_campaign",
-            "set_campaign_status",
+            "start_campaign",
+            "pause_campaign",
+            "cancel_campaign",
             "delete_campaign",
         )
         resolved = resolve_action(action, valid_actions, service="listmonk-api")
@@ -415,7 +417,10 @@ def register_listmonk_tx_tools(mcp: FastMCP):
 
 
 def register_listmonk_ingest_tools(mcp: FastMCP):
-    @mcp.tool(tags={"listmonk_ingest"})
+    @mcp.tool(
+        tags={"listmonk_ingest"},
+        annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False),
+    )
     async def listmonk_ingest(
         entity: str = Field(
             default="campaigns",

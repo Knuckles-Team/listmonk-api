@@ -14,11 +14,14 @@ from scion_sdk.surface_contracts import (
 
 CONTRACTS = (
     ToolUseContract(
-        task="listmonk-create-campaign",
+        task="listmonk-cancel-campaign",
         steps=(
             ToolStep(
-                tool="listmonk_create_campaign",
-                params=("data",),
+                tool="listmonk_cancel_campaign",
+                params=(
+                    "campaign_id",
+                    "confirm",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -28,6 +31,37 @@ CONTRACTS = (
                     Refusal(
                         code="INVALID_ARGUMENT",
                         when="the upstream system rejects the input",
+                    ),
+                    Refusal(
+                        code="CONFIRMATION_REQUIRED",
+                        when="the caller has not confirmed the destructive call",
+                    ),
+                ),
+            ),
+        ),
+    ),
+    ToolUseContract(
+        task="listmonk-create-campaign",
+        steps=(
+            ToolStep(
+                tool="listmonk_create_campaign",
+                params=(
+                    "confirm",
+                    "data",
+                ),
+                result=("result",),
+                refusals=(
+                    Refusal(
+                        code="ACCESS_DENIED",
+                        when="the credential lacks access to the operation",
+                    ),
+                    Refusal(
+                        code="INVALID_ARGUMENT",
+                        when="the upstream system rejects the input",
+                    ),
+                    Refusal(
+                        code="CONFIRMATION_REQUIRED",
+                        when="the caller has not confirmed the destructive call",
                     ),
                 ),
             ),
@@ -38,7 +72,10 @@ CONTRACTS = (
         steps=(
             ToolStep(
                 tool="listmonk_create_list",
-                params=("data",),
+                params=(
+                    "confirm",
+                    "data",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -48,6 +85,10 @@ CONTRACTS = (
                     Refusal(
                         code="INVALID_ARGUMENT",
                         when="the upstream system rejects the input",
+                    ),
+                    Refusal(
+                        code="CONFIRMATION_REQUIRED",
+                        when="the caller has not confirmed the destructive call",
                     ),
                 ),
             ),
@@ -58,7 +99,10 @@ CONTRACTS = (
         steps=(
             ToolStep(
                 tool="listmonk_create_subscriber",
-                params=("data",),
+                params=(
+                    "confirm",
+                    "data",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -68,6 +112,10 @@ CONTRACTS = (
                     Refusal(
                         code="INVALID_ARGUMENT",
                         when="the upstream system rejects the input",
+                    ),
+                    Refusal(
+                        code="CONFIRMATION_REQUIRED",
+                        when="the caller has not confirmed the destructive call",
                     ),
                 ),
             ),
@@ -184,6 +232,7 @@ CONTRACTS = (
             ToolStep(
                 tool="listmonk_edit_list",
                 params=(
+                    "confirm",
                     "data",
                     "list_id",
                 ),
@@ -196,6 +245,10 @@ CONTRACTS = (
                     Refusal(
                         code="INVALID_ARGUMENT",
                         when="the upstream system rejects the input",
+                    ),
+                    Refusal(
+                        code="CONFIRMATION_REQUIRED",
+                        when="the caller has not confirmed the destructive call",
                     ),
                 ),
             ),
@@ -524,7 +577,10 @@ CONTRACTS = (
         steps=(
             ToolStep(
                 tool="listmonk_import_subscribers",
-                params=("data",),
+                params=(
+                    "confirm",
+                    "data",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -534,6 +590,10 @@ CONTRACTS = (
                     Refusal(
                         code="INVALID_ARGUMENT",
                         when="the upstream system rejects the input",
+                    ),
+                    Refusal(
+                        code="CONFIRMATION_REQUIRED",
+                        when="the caller has not confirmed the destructive call",
                     ),
                 ),
             ),
@@ -563,12 +623,94 @@ CONTRACTS = (
         ),
     ),
     ToolUseContract(
-        task="listmonk-set-campaign-status",
+        task="listmonk-pause-campaign",
         steps=(
             ToolStep(
-                tool="listmonk_set_campaign_status",
+                tool="listmonk_pause_campaign",
                 params=(
                     "campaign_id",
+                    "confirm",
+                ),
+                result=("result",),
+                refusals=(
+                    Refusal(
+                        code="ACCESS_DENIED",
+                        when="the credential lacks access to the operation",
+                    ),
+                    Refusal(
+                        code="INVALID_ARGUMENT",
+                        when="the upstream system rejects the input",
+                    ),
+                    Refusal(
+                        code="CONFIRMATION_REQUIRED",
+                        when="the caller has not confirmed the destructive call",
+                    ),
+                ),
+            ),
+        ),
+    ),
+    ToolUseContract(
+        task="listmonk-set-default-template",
+        steps=(
+            ToolStep(
+                tool="listmonk_set_default_template",
+                params=(
+                    "confirm",
+                    "template_id",
+                ),
+                result=("result",),
+                refusals=(
+                    Refusal(
+                        code="ACCESS_DENIED",
+                        when="the credential lacks access to the operation",
+                    ),
+                    Refusal(
+                        code="INVALID_ARGUMENT",
+                        when="the upstream system rejects the input",
+                    ),
+                    Refusal(
+                        code="CONFIRMATION_REQUIRED",
+                        when="the caller has not confirmed the destructive call",
+                    ),
+                ),
+            ),
+        ),
+    ),
+    ToolUseContract(
+        task="listmonk-start-campaign",
+        steps=(
+            ToolStep(
+                tool="listmonk_start_campaign",
+                params=(
+                    "at_send_time",
+                    "campaign_id",
+                    "confirm",
+                ),
+                result=("result",),
+                refusals=(
+                    Refusal(
+                        code="ACCESS_DENIED",
+                        when="the credential lacks access to the operation",
+                    ),
+                    Refusal(
+                        code="INVALID_ARGUMENT",
+                        when="the upstream system rejects the input",
+                    ),
+                    Refusal(
+                        code="CONFIRMATION_REQUIRED",
+                        when="the caller has not confirmed the destructive call",
+                    ),
+                ),
+            ),
+        ),
+    ),
+    ToolUseContract(
+        task="listmonk-transactional-message",
+        steps=(
+            ToolStep(
+                tool="listmonk_transactional_message",
+                params=(
+                    "confirm",
                     "data",
                 ),
                 result=("result",),
@@ -581,45 +723,9 @@ CONTRACTS = (
                         code="INVALID_ARGUMENT",
                         when="the upstream system rejects the input",
                     ),
-                ),
-            ),
-        ),
-    ),
-    ToolUseContract(
-        task="listmonk-set-default-template",
-        steps=(
-            ToolStep(
-                tool="listmonk_set_default_template",
-                params=("template_id",),
-                result=("result",),
-                refusals=(
                     Refusal(
-                        code="ACCESS_DENIED",
-                        when="the credential lacks access to the operation",
-                    ),
-                    Refusal(
-                        code="INVALID_ARGUMENT",
-                        when="the upstream system rejects the input",
-                    ),
-                ),
-            ),
-        ),
-    ),
-    ToolUseContract(
-        task="listmonk-transactional-message",
-        steps=(
-            ToolStep(
-                tool="listmonk_transactional_message",
-                params=("data",),
-                result=("result",),
-                refusals=(
-                    Refusal(
-                        code="ACCESS_DENIED",
-                        when="the credential lacks access to the operation",
-                    ),
-                    Refusal(
-                        code="INVALID_ARGUMENT",
-                        when="the upstream system rejects the input",
+                        code="CONFIRMATION_REQUIRED",
+                        when="the caller has not confirmed the destructive call",
                     ),
                 ),
             ),
@@ -630,7 +736,10 @@ CONTRACTS = (
         steps=(
             ToolStep(
                 tool="listmonk_upload_media",
-                params=("data",),
+                params=(
+                    "confirm",
+                    "data",
+                ),
                 result=("result",),
                 refusals=(
                     Refusal(
@@ -640,6 +749,10 @@ CONTRACTS = (
                     Refusal(
                         code="INVALID_ARGUMENT",
                         when="the upstream system rejects the input",
+                    ),
+                    Refusal(
+                        code="CONFIRMATION_REQUIRED",
+                        when="the caller has not confirmed the destructive call",
                     ),
                 ),
             ),
@@ -651,6 +764,7 @@ LINKS = (
     SurfaceLink(
         task="listmonk-mcp-listmonk-administrator",
         tools=(
+            "listmonk_cancel_campaign",
             "listmonk_create_campaign",
             "listmonk_create_list",
             "listmonk_create_subscriber",
@@ -676,8 +790,9 @@ LINKS = (
             "listmonk_get_templates",
             "listmonk_import_subscribers",
             "listmonk_ingest",
-            "listmonk_set_campaign_status",
+            "listmonk_pause_campaign",
             "listmonk_set_default_template",
+            "listmonk_start_campaign",
             "listmonk_transactional_message",
             "listmonk_upload_media",
         ),
@@ -690,6 +805,7 @@ LINKS = (
     SurfaceLink(
         task="listmonk-mcp-operator",
         tools=(
+            "listmonk_cancel_campaign",
             "listmonk_create_campaign",
             "listmonk_create_list",
             "listmonk_create_subscriber",
@@ -715,8 +831,9 @@ LINKS = (
             "listmonk_get_templates",
             "listmonk_import_subscribers",
             "listmonk_ingest",
-            "listmonk_set_campaign_status",
+            "listmonk_pause_campaign",
             "listmonk_set_default_template",
+            "listmonk_start_campaign",
             "listmonk_transactional_message",
             "listmonk_upload_media",
         ),
@@ -725,6 +842,7 @@ LINKS = (
     SurfaceLink(
         task="listmonk-api-development",
         tools=(
+            "listmonk_cancel_campaign",
             "listmonk_create_campaign",
             "listmonk_create_list",
             "listmonk_create_subscriber",
@@ -750,8 +868,9 @@ LINKS = (
             "listmonk_get_templates",
             "listmonk_import_subscribers",
             "listmonk_ingest",
-            "listmonk_set_campaign_status",
+            "listmonk_pause_campaign",
             "listmonk_set_default_template",
+            "listmonk_start_campaign",
             "listmonk_transactional_message",
             "listmonk_upload_media",
         ),
@@ -760,6 +879,7 @@ LINKS = (
     SurfaceLink(
         task="listmonk-api-operations",
         tools=(
+            "listmonk_cancel_campaign",
             "listmonk_create_campaign",
             "listmonk_create_list",
             "listmonk_create_subscriber",
@@ -785,8 +905,9 @@ LINKS = (
             "listmonk_get_templates",
             "listmonk_import_subscribers",
             "listmonk_ingest",
-            "listmonk_set_campaign_status",
+            "listmonk_pause_campaign",
             "listmonk_set_default_template",
+            "listmonk_start_campaign",
             "listmonk_transactional_message",
             "listmonk_upload_media",
         ),
@@ -809,6 +930,13 @@ LINKS = (
     ),
 )
 
+#: The effect of each tool whose name or signature does not state it. ``write`` changes
+#: only the graph; every tool that changes listmonk is declared destructive on its client method.
+EFFECTS = {
+    "listmonk_get_subscriber_import_logs": "read",
+    "listmonk_ingest": "write",
+}
+
 LOCATIONS = (
     DataLocation(
         name="listmonk-campaigns",
@@ -822,6 +950,7 @@ ROLES = (
     BusinessRole(
         name="listmonk administrator",
         tasks=(
+            "listmonk-cancel-campaign",
             "listmonk-create-campaign",
             "listmonk-create-list",
             "listmonk-create-subscriber",
@@ -847,8 +976,9 @@ ROLES = (
             "listmonk-get-templates",
             "listmonk-import-subscribers",
             "listmonk-ingest",
-            "listmonk-set-campaign-status",
+            "listmonk-pause-campaign",
             "listmonk-set-default-template",
+            "listmonk-start-campaign",
             "listmonk-transactional-message",
             "listmonk-upload-media",
         ),

@@ -9,10 +9,21 @@
     },
     "guardrails": {
       "approval_required": [
+        "call listmonk_cancel_campaign",
+        "call listmonk_create_campaign",
+        "call listmonk_create_list",
+        "call listmonk_create_subscriber",
         "call listmonk_delete_campaign",
         "call listmonk_delete_media",
         "call listmonk_delete_subscriber_import",
-        "call listmonk_delete_template"
+        "call listmonk_delete_template",
+        "call listmonk_edit_list",
+        "call listmonk_import_subscribers",
+        "call listmonk_pause_campaign",
+        "call listmonk_set_default_template",
+        "call listmonk_start_campaign",
+        "call listmonk_transactional_message",
+        "call listmonk_upload_media"
       ],
       "never": [
         "expose a credential or a secret value"
@@ -30,6 +41,7 @@
       "listmonk-transactional-messaging"
     ],
     "tools": [
+      "listmonk_cancel_campaign",
       "listmonk_create_campaign",
       "listmonk_create_list",
       "listmonk_create_subscriber",
@@ -55,8 +67,9 @@
       "listmonk_get_templates",
       "listmonk_import_subscribers",
       "listmonk_ingest",
-      "listmonk_set_campaign_status",
+      "listmonk_pause_campaign",
       "listmonk_set_default_template",
+      "listmonk_start_campaign",
       "listmonk_transactional_message",
       "listmonk_upload_media"
     ]

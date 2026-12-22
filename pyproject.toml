@@ -32,6 +32,7 @@ listmonk-mcp = "listmonk_api:connector"
 
 [tool.setuptools.packages.find]
 where = ["."]
+include = ["listmonk_api", "listmonk_api.*"]
 
 [tool.uv.workspace]
 members = ["."]
