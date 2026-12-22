@@ -850,7 +850,7 @@ wheels = [
 
 [[package]]
 name = "listmonk-api"
-version = "2.3.10"
+version = "2.4.0"
 source = { editable = "." }
 dependencies = [
     { name = "requests" },
